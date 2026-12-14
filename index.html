@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quedômetro · As maiores quedas de preço do dia</title>
+<meta name="description" content="As maiores quedas de preço do Mercado Livre, todo dia: preço antigo, preço novo, quanto caiu e o link direto.">
+<meta property="og:title" content="Quedômetro · Ofertas do dia">
+<meta property="og:description" content="As maiores quedas de preço do Mercado Livre, todo dia.">
+<meta property="og:image" content="https://quedometro.github.io/perfil.png">
+<meta name="theme-color" content="#14161A">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--coral:#FF4A2B;--ink:#14161A;--ink2:#1D2026;--line:#2C3038;--mute:#A8ACB6;--green:#19C37D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{padding:22px 16px 26px;border-bottom:1px solid var(--line)}
+.in{max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:50%}
+.brand b{font:400 24px "Archivo Black",sans-serif;letter-spacing:-.01em}
+.top h1{margin:22px 0 0;font:400 clamp(30px,6vw,52px)/1.05 "Archivo Black",sans-serif;letter-spacing:-.01em;max-width:18ch}
+.top h1 em{font-style:normal;color:var(--coral)}
+.upd{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--mute)}
+.upd::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.chips{display:flex;gap:8px;margin-top:20px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips button{flex:none;font:600 15px Montserrat,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:transparent;color:#fff;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+.chips button:focus-visible,.go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(min-width:900px){.chips{flex-wrap:wrap;overflow:visible}}
+
+main{max-width:1180px;margin:0 auto;padding:24px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:1/1;background:#fff;display:grid;place-items:center}
+.pic img{width:82%;height:82%;object-fit:contain}
+.ph{width:100%;height:100%;display:grid;place-items:center;background:#F3F4F6;color:var(--ink);font:700 15px Montserrat,sans-serif;text-align:center;padding:16px}
+.off{position:absolute;top:12px;left:12px;background:var(--coral);color:#fff;font:400 18px "Archivo Black",sans-serif;padding:4px 10px;border-radius:10px;transform:rotate(-4deg)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral)}
+.card h2{margin:0;font-size:16px;line-height:1.35;font-weight:600}
+.prices{margin-top:auto;padding-top:6px}
+.old{color:var(--mute);text-decoration:line-through;font-size:14px}
+.price{display:block;font:400 28px/1.1 "Archivo Black",sans-serif}
+.eco{font-size:13px;font-weight:600;color:var(--green)}
+.go{margin-top:10px;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--coral);color:#fff;text-decoration:none;font-weight:700}
+.go:hover{filter:brightness(1.08)}
+.msg{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:24px}
+
+footer{border-top:1px solid var(--line);padding:22px 16px 40px}
+footer .in{color:var(--mute);font-size:14px;display:grid;gap:6px}
+footer a{color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+<a class="brand" href="https://www.instagram.com/quedometro/" target="_blank" rel="noopener"><img src="icone-180.png" alt=""><b>quedômetro</b></a>
+<h1>As maiores <em>quedas de preço</em> do dia</h1>
+<span class="upd" id="upd">Carregando ofertas…</span>
+<div class="chips" id="chips"></div>
+</div></header>
+
+<main>
+<div class="grid" id="grid"></div>
+</main>
+
+<footer><div class="in">
+<span>#publi Os links desta página são de afiliado do Mercado Livre: se você comprar por eles, o Quedômetro pode receber uma comissão, sem custo a mais para você.</span>
+<span>Preços e estoque podem mudar a qualquer momento. Alguns preços são para pagamento no Pix; confira o valor final no Mercado Livre antes de comprar.</span>
+<span>Siga <a href="https://www.instagram.com/quedometro/" target="_blank" rel="noopener">@quedometro</a> no Instagram.</span>
+</div></footer>
+
+<script>
+{
+const grid=document.getElementById("grid"),chips=document.getElementById("chips"),upd=document.getElementById("upd");
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const pct=o=>Math.floor((1-o.por/o.de)*100);
+let data={ofertas:[],categorias:[]};
+function draw(f){
+  const list=data.ofertas.filter(o=>f==="todos"||o.c===f).sort((a,b)=>pct(b)-pct(a)||(b.de-b.por)-(a.de-a.por));
+  grid.innerHTML=list.map(o=>`<article class="card"><div class="pic"><img src="${esc(o.img)}" alt="${esc(o.t)}" loading="lazy"><span class="off">-${pct(o)}%</span></div>
+<div class="body"><span class="cat">${esc(o.c)}</span><h2>${esc(o.t)}</h2>
+<div class="prices"><span class="old">${brl(o.de)}</span><span class="price">${brl(o.por)}</span><span class="eco">Caiu ${brl(o.de-o.por)}</span></div>
+<a class="go" href="${esc(o.u)}" target="_blank" rel="noopener sponsored">Ver no Mercado Livre</a></div></article>`).join("")||'<p class="msg">Nenhuma oferta nesta categoria hoje.</p>';
+  grid.querySelectorAll("img").forEach(im=>{
+    const fb=()=>{const d=document.createElement("div");d.className="ph";d.textContent=im.alt;im.replaceWith(d)};
+    if(im.complete&&!im.naturalWidth)fb();else im.addEventListener("error",fb,{once:true});
+  });
+}
+function setChip(f){
+  chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+  draw(f);
+  try{history.replaceState(null,"",f==="todos"?location.pathname:"#"+encodeURIComponent(f))}catch(e){}
+}
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setChip(b.dataset.f)});
+fetch("ofertas.json?v="+Date.now()).then(r=>r.json()).then(d=>{
+  data=d;
+  const cats=(d.categorias||[]).filter(c=>d.ofertas.some(o=>o.c===c));
+  chips.innerHTML=[["todos","Todas"],...cats.map(c=>[c,c])].map(([f,l])=>`<button data-f="${esc(f)}" aria-pressed="false">${esc(l)}</button>`).join("");
+  const dt=new Date(d.atualizado);
+  upd.textContent="Atualizado em "+dt.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+" às "+dt.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" · "+d.ofertas.length+" ofertas";
+  const h=decodeURIComponent(location.hash.slice(1));
+  setChip(cats.includes(h)?h:"todos");
+}).catch(()=>{upd.textContent="Não foi possível carregar as ofertas";grid.innerHTML='<p class="msg">Tente recarregar a página em alguns instantes.</p>'});
+}
+</script>
+</body>
+</html>

@@ -49,6 +49,7 @@ main{max-width:1180px;margin:0 auto;padding:24px 16px 40px}
 .old{color:var(--mute);text-decoration:line-through;font-size:14px}
 .price{display:block;font:400 28px/1.1 "Archivo Black",sans-serif}
 .eco{font-size:13px;font-weight:600;color:var(--green)}
+.pix{font:700 14px Montserrat,sans-serif;margin-left:6px;color:#fff;vertical-align:middle}
 .go{margin-top:10px;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--coral);color:#fff;text-decoration:none;font-weight:700}
 .go:hover{filter:brightness(1.08)}
 .msg{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:24px}
@@ -88,7 +89,7 @@ function draw(f){
   const list=data.ofertas.filter(o=>f==="todos"||o.c===f).sort((a,b)=>pct(b)-pct(a)||(b.de-b.por)-(a.de-a.por));
   grid.innerHTML=list.map(o=>`<article class="card"><div class="pic"><img src="${esc(o.img)}" alt="${esc(o.t)}" loading="lazy"><span class="off">-${pct(o)}%</span></div>
 <div class="body"><span class="cat">${esc(o.c)}</span><h2>${esc(o.t)}</h2>
-<div class="prices"><span class="old">${brl(o.de)}</span><span class="price">${brl(o.por)}</span><span class="eco">Caiu ${brl(o.de-o.por)}</span></div>
+<div class="prices"><span class="old">${brl(o.de)}</span><span class="price">${brl(o.por)}${o.pix?'<small class="pix">no Pix</small>':''}</span><span class="eco">Caiu ${brl(o.de-o.por)}</span></div>
 <a class="go" href="${esc(o.u)}" target="_blank" rel="noopener sponsored">Ver no Mercado Livre</a></div></article>`).join("")||'<p class="msg">Nenhuma oferta nesta categoria hoje.</p>';
   grid.querySelectorAll("img").forEach(im=>{
     const fb=()=>{const d=document.createElement("div");d.className="ph";d.textContent=im.alt;im.replaceWith(d)};

@@ -1,0 +1,102 @@
+{
+ "ativo": true,
+ "codigo": "CUPOMPARAVOCE25",
+ "desconto": 25,
+ "limite": 500,
+ "minimo": 1,
+ "ate": null,
+ "estoque": true,
+ "atualizado": "2026-12-23T17:20:00-03:00",
+ "ofertas": [
+  {
+   "t": "Kit com 3 peneiras de aço inox para coar, peneirar e polvilhar",
+   "por": 18.99,
+   "u": "https://meli.la/1aQNy1C",
+   "img": "https://http2.mlstatic.com/D_Q_NP_2X_987544-MLA117025657215_092026-E.webp",
+   "id": "MLB78773922",
+   "cupom": 30,
+   "de": 40
+  },
+  {
+   "t": "Suporte para projetor HY300 de parede, teto e tripé",
+   "por": 19.4,
+   "u": "https://meli.la/1qP42DC",
+   "img": "https://http2.mlstatic.com/D_Q_NP_2X_807849-MLA107638492488_032026-E.webp",
+   "id": "MLB65359703",
+   "cupom": 35,
+   "de": 25.9
+  },
+  {
+   "t": "Cabo carregador USB para USB-C 2 metros 60W, nylon trançado",
+   "por": 23.79,
+   "u": "https://meli.la/2NpRatc",
+   "img": "https://http2.mlstatic.com/D_Q_NP_2X_750853-MLA110897384778_052026-E.webp",
+   "id": "MLB69972711",
+   "cupom": 25,
+   "de": 34.89
+  },
+  {
+   "t": "Fone de ouvido com entrada P2, compatível com Android e iOS, branco",
+   "por": 19,
+   "u": "https://meli.la/1vGt4sj",
+   "img": "https://http2.mlstatic.com/D_Q_NP_2X_811485-MLA112646611969_062026-E.webp",
+   "id": "MLB60717183",
+   "cupom": 25,
+   "de": 29.91
+  },
+  {
+   "t": "Magnésio Treonina Dimalato Quelato 120 cápsulas Ellym",
+   "por": 45.9,
+   "u": "https://meli.la/2GbvfgW",
+   "img": "https://http2.mlstatic.com/D_Q_NP_2X_633283-MLA120432543321_102026-E.webp",
+   "id": "MLB73149231",
+   "cupom": 30,
+   "de": 69.99
+  },
+  {
+   "t": "Mouse USB com fio preto óptico 1000 DPI",
+   "por": 23.9,
+   "u": "https://meli.la/2UyVFx3",
+   "img": "https://http2.mlstatic.com/D_Q_NP_2X_979951-MLA114498220329_072026-E.webp",
+   "id": "MLB64592927",
+   "cupom": 25
+  },
+  {
+   "t": "Cabo de força tripolar IEC C13 para PC, monitor e impressora 1,5 m",
+   "por": 19,
+   "u": "https://meli.la/2EPLGQK",
+   "img": "https://http2.mlstatic.com/D_Q_NP_2X_738828-MLA117812770247_092026-E.webp",
+   "id": "MLB65598839",
+   "cupom": 25,
+   "de": 38.9
+  },
+  {
+   "t": "Body Splash feminino árabe Ayra 100 ml Primacial",
+   "por": 24.6,
+   "u": "https://meli.la/2gzSEfb",
+   "img": "https://http2.mlstatic.com/D_Q_NP_2X_641898-MLA122850732911_122026-E.webp",
+   "id": "MLB53351918",
+   "cupom": 25,
+   "de": 39.9,
+   "pix": true
+  },
+  {
+   "t": "Fone de ouvido USB-C intra-auricular com microfone",
+   "por": 19.03,
+   "u": "https://meli.la/1yRXVKh",
+   "img": "https://http2.mlstatic.com/D_Q_NP_2X_901093-MLA106749574534_022026-E.webp",
+   "id": "MLB65764101",
+   "cupom": 25,
+   "de": 59.99
+  },
+  {
+   "t": "Adaptador HDMI para VGA 1080p com cabo de áudio P2",
+   "por": 19,
+   "u": "https://meli.la/27cfLBU",
+   "img": "https://http2.mlstatic.com/D_Q_NP_2X_948115-MLA114062171497_072026-E.webp",
+   "id": "MLB68817314",
+   "cupom": 25,
+   "de": 44.99
+  }
+ ]
+}

@@ -54,6 +54,29 @@ main{max-width:1180px;margin:0 auto;padding:24px 16px 40px}
 .go:hover{filter:brightness(1.08)}
 .msg{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:24px}
 
+.cupom{padding:28px 16px 30px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#24140F 0%,var(--ink) 100%)}
+.cupom[hidden]{display:none}
+.ctag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:#FFD43B;padding:4px 10px;border-radius:99px}
+#cupom-t{margin:12px 0 4px;font:400 clamp(26px,5vw,40px)/1.1 "Archivo Black",sans-serif}
+#cupom-t em{font-style:normal;color:var(--coral)}
+.chead{display:grid;gap:16px;align-items:end;margin-bottom:22px}
+@media(min-width:900px){.chead{grid-template-columns:1fr auto}}
+.code{display:flex;align-items:stretch;border:2px dashed #FFD43B;border-radius:14px;overflow:hidden;max-width:440px}
+.code b{flex:1;display:flex;align-items:center;padding:10px 12px;font:400 clamp(14px,4vw,22px) "Archivo Black",sans-serif;letter-spacing:.02em;overflow-wrap:anywhere}
+.code button{flex:none;min-height:52px;padding:0 14px;border:0;background:#FFD43B;color:var(--ink);font:700 15px Montserrat,sans-serif;cursor:pointer}
+.code button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.status{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;font-weight:700;font-size:14px;border:2px solid var(--line)}
+.pill.timer{border-color:var(--coral);color:#fff}
+.pill.timer span{font:400 18px "Archivo Black",sans-serif;font-variant-numeric:tabular-nums}
+.pill.stock{border-color:#FFD43B;color:#FFD43B}
+.pill.stock::before{content:"";width:8px;height:8px;border-radius:50%;background:#FFD43B;animation:pisca 1.2s infinite}
+@keyframes pisca{50%{opacity:.25}}
+.regras{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:62ch}
+.off.cp{background:#FFD43B;color:var(--ink)}
+.comc{font-size:14px;font-weight:700;color:#FFD43B}
+.sec{margin:0 0 16px;font:400 22px "Archivo Black",sans-serif}
+
 footer{border-top:1px solid var(--line);padding:22px 16px 40px}
 footer .in{color:var(--mute);font-size:14px;display:grid;gap:6px}
 footer a{color:#fff;font-weight:600}
@@ -68,7 +91,20 @@ footer a{color:#fff;font-weight:600}
 <div class="chips" id="chips"></div>
 </div></header>
 
+<section class="cupom" id="cupom" hidden aria-labelledby="cupom-t"><div class="in">
+<div class="chead"><div>
+<span class="ctag">Cupom de afiliado</span>
+<h2 id="cupom-t"><em id="c-pct">+25% OFF</em> nos produtos abaixo</h2>
+<div class="status" id="c-status"></div>
+<p class="regras" id="c-regras"></p>
+</div>
+<div class="code"><b id="c-code"></b><button type="button" id="c-copy">Copiar</button></div>
+</div>
+<div class="grid" id="c-grid"></div>
+</div></section>
+
 <main>
+<h2 class="sec" id="sec-dia" hidden>Ofertas do dia</h2>
 <div class="grid" id="grid"></div>
 </main>
 
@@ -111,6 +147,37 @@ fetch("ofertas.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   const h=decodeURIComponent(location.hash.slice(1));
   setChip(cats.includes(h)?h:"todos");
 }).catch(()=>{upd.textContent="Não foi possível carregar as ofertas";grid.innerHTML='<p class="msg">Tente recarregar a página em alguns instantes.</p>'});
+}
+</script>
+<script>
+{
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const sec=document.getElementById("cupom"),$=id=>document.getElementById(id);
+fetch("cupom.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||!d.ativo||!d.ofertas||!d.ofertas.length)return;
+  const fim=d.ate?new Date(d.ate):null;
+  if(fim&&fim<=new Date())return;
+  $("c-pct").textContent="+"+d.desconto+"% OFF";
+  $("c-code").textContent=d.codigo;
+  $("c-regras").textContent="Aplique o código no carrinho do Mercado Livre. Compra mínima de "+brl(d.minimo)+" e desconto máximo de "+brl(d.limite)+". Vale só para os produtos desta lista. Alguns aparecem no Mercado Livre com um cupom de afiliado maior; o desconto final aparece no carrinho.";
+  let st="";
+  if(fim)st+='<span class="pill timer">Termina em <span id="c-time">--</span></span>';
+  if(d.estoque)st+='<span class="pill stock">Válido enquanto durarem os estoques</span>';
+  $("c-status").innerHTML=st;
+  if(fim){const el=$("c-time"),tick=()=>{let ms=fim-new Date();if(ms<=0){sec.hidden=true;return}
+    const dd=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60,p=n=>String(n).padStart(2,"0");
+    el.textContent=(dd?dd+"d ":"")+p(h)+":"+p(m)+":"+p(s)};tick();setInterval(tick,1000)}
+  $("c-grid").innerHTML=d.ofertas.map(o=>{const c=o.cupom||d.desconto,com=Math.round(o.por*(1-c/100)*100)/100;
+    return `<article class="card"><div class="pic"><img src="${esc(o.img)}" alt="${esc(o.t)}" loading="lazy"><span class="off cp">-${c}% cupom</span></div>
+<div class="body"><h2>${esc(o.t)}</h2>
+<div class="prices">${o.de?`<span class="old">${brl(o.de)}</span>`:""}<span class="price">${brl(o.por)}${o.pix?'<small class="pix">no Pix</small>':''}</span><span class="comc">≈ ${brl(com)} com o cupom</span></div>
+<a class="go" href="${esc(o.u)}" target="_blank" rel="noopener sponsored">Ver no Mercado Livre</a></div></article>`}).join("");
+  $("c-grid").querySelectorAll("img").forEach(im=>{const fb=()=>{const x=document.createElement("div");x.className="ph";x.textContent=im.alt;im.replaceWith(x)};if(im.complete&&!im.naturalWidth)fb();else im.addEventListener("error",fb,{once:true})});
+  $("c-copy").addEventListener("click",()=>{const b=$("c-copy");const ok=()=>{b.textContent="Copiado!";setTimeout(()=>b.textContent="Copiar",2000)};
+    if(navigator.clipboard)navigator.clipboard.writeText(d.codigo).then(ok,()=>{});else{const r=document.createRange();r.selectNodeContents($("c-code"));getSelection().removeAllRanges();getSelection().addRange(r)}});
+  sec.hidden=false;$("sec-dia").hidden=false;
+}).catch(()=>{});
 }
 </script>
 </body>
